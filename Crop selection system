@@ -1,0 +1,88 @@
+class Plant:
+    def __init__(self, name, min_temp, max_temp, min_rain, min_nitrogen):
+        self.name = name
+        self.min_temp = min_temp
+        self.max_temp = max_temp
+        self.min_rain = min_rain
+        self.min_nitrogen = min_nitrogen
+
+    def score(self, temperature, rainfall, nitrogen):
+        score = 0
+
+        if self.min_temp <= temperature <= self.max_temp:
+            score += 1
+
+        if rainfall >= self.min_rain:
+            score += 1
+
+        if nitrogen >= self.min_nitrogen:
+            score += 1
+
+        return score
+
+
+class Soil:
+    def __init__(self, nitrogen):
+        self.nitrogen = nitrogen
+
+
+class Fertilizer:
+    def __init__(self, name, nitrogen_needed):
+        self.name = name
+        self.nitrogen_needed = nitrogen_needed
+
+    def recommend(self, nitrogen):
+        return nitrogen <= self.nitrogen_needed
+
+plants = [
+    Plant("Rice", 20, 35, 200, 40),
+    Plant("Wheat", 10, 25, 100, 30),
+    Plant("Maize", 18, 30, 80, 35),
+    Plant("Rye", 5, 20, 60, 25),
+    Plant("Sugarcane", 20, 35, 150, 45),
+    Plant("Cotton", 20, 30, 70, 40),
+    Plant("Pulses", 18, 30, 50, 20)
+]
+
+
+fertilizers = [
+    Fertilizer("Urea", 50),
+    Fertilizer("DAP", 40),
+    Fertilizer("Compost", 30)
+]
+
+
+temperature = float(input("Enter temperature: "))
+rainfall = float(input("Enter rainfall: "))
+nitrogen = float(input("Enter nitrogen level: "))
+
+
+soil = Soil(nitrogen)
+
+best_plant = None
+best_score = -1
+
+for plant in plants:
+    current_score = plant.score(temperature, rainfall, soil.nitrogen)
+
+    if current_score > best_score:
+        best_score = current_score
+        best_plant = plant
+
+
+if best_plant:
+    print("\nBest Suitable Plant:", best_plant.name)
+else:
+    print("\nNo suitable plant found")
+
+
+print("\nRecommended Fertilizer:")
+
+fert_found = False
+for fert in fertilizers:
+    if fert.recommend(soil.nitrogen):
+        print(fert.name)
+        fert_found = True
+
+if not fert_found:
+    print("No fertilizer needed")
